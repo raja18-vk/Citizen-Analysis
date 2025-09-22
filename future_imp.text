@@ -1,0 +1,15 @@
+# Map Visualization
+
+    st.subheader("🗺️ Citizens Location Map")
+    map_df = filtered_df.select("Latitude", "Longitude").dropna().toPandas()
+    map_df = map_df.rename(columns={"Latitude": "lat", "Longitude": "lon"})
+
+    if not map_df.empty:
+        st.info("Map visualization is currently disabled due to Mapbox token issues.")
+        # To enable map visualization, set up a valid Mapbox token and uncomment the following lines:
+        # try:
+        #     st.map(map_df)
+        # except Exception as e:
+        #     st.error(f"Map visualization error: {e}")
+    else:
+        st.warning("No latitude/longitude data available for selected filters.")
